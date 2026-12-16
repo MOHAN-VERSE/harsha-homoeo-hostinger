@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harshahomoeo.com/sitemap.xml
+
+# Content-Signal is an emerging, voluntary preference signal; it is not a technical access control.
+Content-Signal: search=yes, ai-train=no
