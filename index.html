@@ -30,6 +30,99 @@
       -webkit-backdrop-filter: blur(16px);
     }
   </style>
+
+  <!-- Structured data: clinic, doctor, website and homepage -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "MedicalClinic",
+        "LocalBusiness"
+      ],
+      "@id": "https://harshahomoeo.com/#clinic",
+      "name": "Harsha Homoeo Clinic",
+      "url": "https://harshahomoeo.com/",
+      "description": "Harsha Homoeo Clinic offers patient-centred homoeopathic consultations in Ramanathapuram, Tamil Nadu. Token consultation hours are 9:30 AM–1:30 PM and 4:00 PM–7:30 PM; consultations outside token hours are by prior appointment.",
+      "telephone": "+917598201874",
+      "email": "harshahomoeoclinic@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "7th Street, opposite lane to HDFC Bank, Bharathi Nagar",
+        "addressLocality": "Ramanathapuram",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "623504",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 9.3639903,
+        "longitude": 78.8492501
+      },
+      "hasMap": "https://www.google.com/maps/place/HARSHA+HOMOEO+CLINIC/@9.3639903,78.8492101,21z/",
+      "sameAs": [
+        "https://www.instagram.com/harshahomoeoclinic/",
+        "https://www.facebook.com/profile.php?id=100068137444391",
+        "https://www.youtube.com/channel/UCTRn-HWlE1hwnD06dY41ftw"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "https://schema.org/Monday",
+            "https://schema.org/Tuesday",
+            "https://schema.org/Wednesday",
+            "https://schema.org/Thursday",
+            "https://schema.org/Friday",
+            "https://schema.org/Saturday"
+          ],
+          "opens": "09:30",
+          "closes": "20:30"
+        }
+      ],
+      "employee": {
+        "@id": "https://harshahomoeo.com/#doctor"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://harshahomoeo.com/#doctor",
+      "name": "Dr. Harshavarthini",
+      "jobTitle": "Chief Consultant",
+      "worksFor": {
+        "@id": "https://harshahomoeo.com/#clinic"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://harshahomoeo.com/#website",
+      "url": "https://harshahomoeo.com/",
+      "name": "Harsha Homoeo Clinic",
+      "publisher": {
+        "@id": "https://harshahomoeo.com/#clinic"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://harshahomoeo.com/#webpage",
+      "url": "https://harshahomoeo.com/",
+      "name": "Harsha Homoeo Clinic | Compassionate Homoeopathic Care",
+      "isPartOf": {
+        "@id": "https://harshahomoeo.com/#website"
+      },
+      "about": {
+        "@id": "https://harshahomoeo.com/#clinic"
+      },
+      "mainEntity": {
+        "@id": "https://harshahomoeo.com/#clinic"
+      },
+      "inLanguage": "en-IN"
+    }
+  ]
+}
+  </script>
 </head>
 <body class="bg-cream-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-brand-200 selection:text-brand-900">
 
