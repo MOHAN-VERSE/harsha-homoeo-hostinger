@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harsha Homoeo Clinic | Compassionate Homoeopathic Care</title>
+  <meta name="description" content="Harsha Homoeo Clinic offers patient-centred homoeopathic consultations. Contact our clinic for appointment requests and clinic information.">
+  <meta name="theme-color" content="#075638">
+  <link rel="icon" type="image/png" href="images/clinic_logo.png">
+  
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <link rel="stylesheet" href="css/style.css">
+ <script src="js/lucide.min.js"></script>
+
+  <style>
+    ::-webkit-scrollbar { width: 9px; }
+    ::-webkit-scrollbar-track { background: #f1f5f0; }
+    ::-webkit-scrollbar-thumb { background: #86b280; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5f8759; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(22, 101, 52, 0.08);
+    }
+    .glass-nav {
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- Site-wide floating particles (same effect as the hero) -->
+  <canvas id="healingParticles" class="fixed inset-0 w-full h-full pointer-events-none z-[5] opacity-45" aria-hidden="true"></canvas>
+
+<!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav border-b border-brand-900/5 shadow-xs" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <img src="images/clinic_logo.png" alt="Harsha Homoeo Clinic logo" class="w-12 h-12 rounded-full bg-white object-contain shadow-md shadow-brand-900/15 group-hover:scale-105 transition-transform duration-300">
+          <div>
+            <span class="font-serif font-bold text-xl md:text-2xl text-brand-950 tracking-tight block leading-none">
+              Harsha <span class="text-brand-700 font-medium">Homoeo</span>
+            </span>
+            <span class="text-[10px] md:text-xs tracking-widest text-sage-700 uppercase font-semibold">SAFE <span>•</span> NATURAL <span>•</span> HOLISTIC</p></span>
+          </div>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-7 text-sm font-medium text-slate-700">
+          <a href="#home" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">Home</a>
+          <a href="#about" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">About</a>
+          <a href="#treatments" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">Treatments</a>
+          <a href="#philosophy" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">Why Homoeopathy</a>
+          <a href="#testimonials" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">Testimonials</a>
+          <a href="#gallery" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">Gallery</a>
+          <a href="#contact" class="hover:text-brand-700 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 hover:after:w-full after:h-0.5 after:bg-brand-600 after:transition-all">Contact</a>
+        </nav>
+
+
+        <div class="hidden sm:flex items-center gap-3 shrink-0">
+          <a href="tel:+917598201874" class="flex items-center gap-2 text-xs font-semibold text-brand-800 bg-brand-50 hover:bg-brand-100 px-3.5 py-2 rounded-full transition-colors border border-brand-200">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+            <span>+91 7598201874</span>
+          </a>
+          <button onclick="openBookingModal()" class="flex items-center gap-2 bg-gradient-to-r from-brand-800 to-brand-700 hover:from-brand-900 hover:to-brand-800 text-white font-medium text-sm px-5 py-2.5 rounded-full shadow-md shadow-brand-900/20 hover:shadow-lg transition-all duration-300 transform active:scale-95 cursor-pointer">
+            <i data-lucide="calendar" class="w-4 h-4 text-brand-300"></i>
+            <span>Book Appointment</span>
+          </button>
+        </div>
+
+        <button id="mobileMenuBtn" aria-label="Toggle menu" class="xl:hidden p-2 rounded-xl text-slate-700 hover:bg-brand-100/60 transition-colors">
+          <i data-lucide="menu" id="menuIcon" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="hidden xl:hidden py-4 border-t border-brand-100">
+        <div class="flex flex-col gap-3 text-base font-medium text-slate-700 pb-3">
+          <a href="#home" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">Home</a>
+          <a href="#about" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">About</a>
+          <a href="#treatments" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">Treatments</a>
+          <a href="#philosophy" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">Why Homoeopathy</a>
+          <a href="#testimonials" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">Testimonials</a>
+          <a href="#gallery" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">Gallery</a>
+          <a href="#contact" class="mobile-link px-3 py-2 rounded-lg hover:bg-brand-100/50 hover:text-brand-900">Contact & Location</a>
+        </div>
+        <div class="pt-3 border-t border-brand-100 flex flex-col gap-2">
+          <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full flex items-center justify-center gap-2 bg-brand-800 text-white font-semibold py-3 rounded-xl shadow-md">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Book Consultation</span>
+          </button>
+          <a href="tel:+917598201874" class="w-full text-center py-2.5 text-sm font-semibold text-brand-800 bg-brand-50 rounded-xl">
+            Direct Helpline: +91 7598201874
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-cream-100 via-brand-50/40 to-cream-50">
+    <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -right-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-brand-100/80 border border-brand-300 text-brand-900 text-xs sm:text-sm font-semibold shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-brand-600 animate-ping"></span>
+            <i data-lucide="leaf" class="w-4 h-4 text-brand-700"></i>
+            <span>Pure Classical Homoeopathy • Individualized Constitution Care</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-bold text-slate-900 tracking-tight leading-[1.16]">
+            Gentle, Safe &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-800 via-brand-600 to-emerald-700 italic">Permanent Healing</span> from within.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal">
+            At Harsha Homoeo Clinic, we treat the patient, not just the disease. Experience deep-rooted wellness without steroid suppression, toxic chemicals, or lifelong dependency.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+            <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-brand-800 hover:bg-brand-900 text-white font-semibold text-base shadow-lg shadow-brand-900/25 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+              <i data-lucide="calendar-check" class="w-5 h-5 text-brand-300"></i>
+              <span>Book Consultation</span>
+            </button>
+            <a href="#treatments" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-brand-50/80 text-brand-900 font-semibold text-base border border-brand-200/90 shadow-sm hover:shadow transition-all flex items-center justify-center gap-2">
+              <i data-lucide="activity" class="w-4 h-4 text-brand-700"></i>
+              <span>Explore Treatments</span>
+            </a>
+          </div>
+
+          <div class="pt-6 border-t border-brand-200/60 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl mx-auto lg:mx-0">
+            <div class="flex flex-col items-center lg:items-start">
+              <span class="text-2xl font-bold font-serif text-brand-900">10</span>
+              <span class="text-xs text-slate-500 font-medium mt-0.5">Years Experience</span>
+            </div>
+            <div class="flex flex-col items-center lg:items-start">
+              <span class="text-2xl font-bold font-serif text-brand-900">1,000+</span>
+              <span class="text-xs text-slate-500 font-medium mt-0.5">Healed Patients</span>
+            </div>
+            <div class="flex flex-col items-center lg:items-start">
+              <span class="text-2xl font-bold font-serif text-brand-900">Gentle</span>
+              <span class="text-xs text-slate-500 font-medium mt-0.5">Personalised Care</span>
+            </div>
+            <div class="flex flex-col items-center lg:items-start">
+              <span class="text-2xl font-bold font-serif text-brand-900">5 ★</span>
+              <span class="text-xs text-slate-500 font-medium mt-0.5">Patient Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-sm xl:max-w-[410px] bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-brand-100/90">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-brand-100 to-transparent rounded-bl-full pointer-events-none"></div>
+
+            <div class="flex items-center gap-4 mb-5">
+              <div class="w-14 h-14 rounded-2xl bg-brand-700 text-white flex items-center justify-center font-serif text-2xl font-bold shadow-md shadow-brand-900/20 shrink-0">
+                Dr.H
+              </div>
+              <div>
+                <h3 class="font-serif font-bold text-lg text-slate-900">Dr. Harshavarthini</h3>
+                <p class="text-xs font-semibold text-brand-700">B.H.M.S, M.D. (Hom), M.Sc. in Psychology, DNHE(Nutrition & Health)</p>
+                <div class="flex items-center gap-1 text-gold-500 text-xs mt-1">
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                  <span class="text-slate-500 ml-1 font-sans text-xs"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+                <div class="w-9 h-9 rounded-xl bg-brand-200/80 flex items-center justify-center text-brand-900 shrink-0">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-800">Root Cause Resolution</p>
+                  <p class="text-[11px] text-slate-500">Stimulating innate immunity &amp; vital force</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 flex items-center justify-center text-amber-800 shrink-0">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-800">Non-Invasive &amp; Gentle</p>
+                  <p class="text-[11px] text-slate-500">Safe for infants, pregnant mothers &amp; seniors</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/70 border border-brand-100">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-800 shrink-0">
+                  <i data-lucide="video" class="w-5 h-5"></i>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-bold text-slate-800">Worldwide Online Clinics</p>
+                  <p class="text-[11px] text-slate-500">Video consultations &amp; doorstep delivery</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+              <span class="flex items-center gap-1.5 font-medium text-brand-800">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Open: 09:30 AM - 08:30 PM
+              </span>
+              <button onclick="openBookingModal()" class="font-bold text-brand-700 hover:underline">
+                Book Slot &rarr;
+              </button>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex absolute -bottom-4 -left-4 xl:-left-6 bg-white py-2 px-3.5 rounded-2xl shadow-lg border border-brand-100 items-center gap-2.5 animate-float-slow z-20">
+            <div class="w-7 h-7 rounded-full bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+              <i data-lucide="check" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-800">CLASSICAL HOMOEOPATHY</p>
+              <p class="text-[10px] text-slate-500">We care for your cure</p>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex absolute -top-4 -right-2 xl:-right-4 bg-white py-2 px-3.5 rounded-2xl shadow-lg border border-brand-100 items-center gap-2.5 animate-float-reverse z-20">
+            <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-800">Research Winner</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DOCTOR'S PROFILE SPOTLIGHT ==================== -->
+  <section id="about" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -right-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-sm rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-tr from-brand-900 to-brand-700 p-2 text-white">
+            <div class="aspect-[4/5] rounded-2xl bg-brand-950 relative overflow-hidden flex items-end justify-center">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-900/60 to-transparent z-10"></div>
+              
+              <div class="absolute top-10 flex flex-col items-center justify-center text-center px-6 z-0">
+                <div class="relative w-32 h-32 rounded-full bg-brand-600/30 border-2 border-brand-400 overflow-hidden flex items-center justify-center mb-4 shadow-lg shadow-black/30">
+                  <!-- Fallback icon shows only if the photo file is missing -->
+                  <i data-lucide="user" class="w-12 h-12 text-brand-200"></i>
+                  <img src="images/doctor.jpg" alt="Dr. Harshavarthini" class="absolute inset-0 w-full h-full object-cover object-top" onerror="this.remove()">
+                </div>
+                <span class="text-xs uppercase tracking-widest text-brand-300 font-semibold">Chief Consultant</span>
+                <h4 class="font-serif text-2xl font-bold mt-1">Dr. Harshavarthini</h4>
+                <p class="text-xs text-brand-200 mt-1">B.H.M.S., M.D. (Homoeopathy),M.Sc. (Psychology), DNHE(Nutrition & Health)</p>
+              </div>
+
+              <div class="relative z-20 p-6 text-center">
+                <p class="text-xs italic text-brand-100">
+                  "Healing is not about battling symptoms; it is about awakening the body’s innate vital capacity to restore perfect equilibrium."
+                </p>
+                <div class="mt-3 flex items-center justify-center gap-1 text-gold-400 text-xs font-semibold">
+                  <span>10 Years of Experience in Providing Dedicated Patient Care</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="stethoscope" class="w-3.5 h-3.5"></i>
+            <span>Meet Your Healing Partner</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-snug">
+            Curing Chronic Ailments with Empathy, Science &amp; Classical Wisdom
+          </h2>
+
+          <p class="text-slate-600 leading-relaxed text-base">
+            Dr. Harsha is a dedicated classical homoeopathic practitioner with over <strong>10 years of experience in patient care</strong>, known for a holistic and individualized approach to managing chronic health conditions. With <strong>M.D. in Homoeopathy and MasterDegree in Psychology</strong>, she brings a unique perspective to each patient's journey towards wellness. , she focuses on understanding each patient's unique health profile and overall well-being.
+          </p>
+
+          <p class="text-slate-600 leading-relaxed text-base">
+            At Harsha Homoeo Clinic, Every consultation involves a <strong>detailed constitutional assessment, considering physical symptoms, emotional well-being, medical history, past health experiences, and lifestyle factors</strong> to develop a personalized homoeopathic treatment approach.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-cream-100/70 border border-brand-100 flex items-start gap-3">
+              <div class="p-2 rounded-xl bg-brand-100 text-brand-800 shrink-0">
+                <i data-lucide="dna" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900">Constitutional Analysis</h5>
+                <p class="text-xs text-slate-600 mt-0.5">Customized remedies matching your exact biological &amp; emotional profile.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-cream-100/70 border border-brand-100 flex items-start gap-3">
+              <div class="p-2 rounded-xl bg-brand-100 text-brand-800 shrink-0">
+                <i data-lucide="shield" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900">Zero Toxicity Guarantee</h5>
+                <p class="text-xs text-slate-600 mt-0.5">Micro-dosed potentized natural remedies without any organ strain.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <button onclick="openBookingModal('In-Person Consultation with Dr. Harsha')" class="px-6 py-3 rounded-full bg-brand-800 hover:bg-brand-900 text-white font-medium text-sm transition-all shadow-md flex items-center gap-2">
+              <i data-lucide="calendar" class="w-4 h-4 text-brand-300"></i>
+              <span>Schedule Direct Session</span>
+            </button>
+            <div class="flex items-center gap-2 text-xs text-slate-500 font-medium">
+              <i data-lucide="globe" class="w-4 h-4 text-brand-700"></i>
+              <span>Available for Tele-Consultations worldwide</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CORE TREATMENTS & SPECIALITIES ==================== -->
+  <section id="treatments" class="py-20 bg-cream-50 relative overflow-hidden">
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -left-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest text-brand-700 uppercase bg-brand-100/80 px-3.5 py-1.5 rounded-full border border-brand-200">
+          Our Specialities
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-4">
+          Natural Healing Across Specialized Domains
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          From lingering respiratory disorders to stubborn dermatological conditions, our classical remedies awaken your inner restorative intelligence.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-8" id="treatmentFilters">
+          <button onclick="filterTreatments('all')" class="filter-btn active-filter px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-brand-800 text-white shadow-sm" data-category="all">
+            All Treatments
+          </button>
+          <button onclick="filterTreatments('chronic')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-brand-200 hover:bg-brand-50" data-category="chronic">
+            Respiratory & Allergies
+          </button>
+          <button onclick="filterTreatments('dermatology')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-brand-200 hover:bg-brand-50" data-category="dermatology">
+            Skin & Hair
+          </button>
+          <button onclick="filterTreatments('lifestyle')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-brand-200 hover:bg-brand-50" data-category="lifestyle">
+            Digestive & Hormones
+          </button>
+          <button onclick="filterTreatments('pediatric')" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-brand-200 hover:bg-brand-50" data-category="pediatric">
+            Pediatric & Joint Care
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="treatmentsGrid">
+        
+        <div class="treatment-card group glass-card rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-group="chronic">
+          <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i data-lucide="wind" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">Immune Modulation</span>
+          <h3 class="font-serif font-bold text-xl text-slate-900 mt-2 mb-2">Chronic Allergies &amp; Asthma</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Relief from allergic rhinitis, frequent sneezing, wheezing, and sinus inflammation by desensitizing hypersensitive immune response without heavy inhaler reliance.
+          </p>
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Sinusitis • Bronchitis • Rhinitis</span>
+            <button onclick="openBookingModal('Chronic Allergies & Asthma')" class="text-brand-700 hover:text-brand-900 font-bold text-xs flex items-center gap-1">
+              Consult <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="treatment-card group glass-card rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-group="dermatology">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i data-lucide="sparkle" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">Dermatology</span>
+          <h3 class="font-serif font-bold text-xl text-slate-900 mt-2 mb-2">Skin, Eczema &amp; Alopecia</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Non-steroidal cure for chronic eczema, severe psoriasis, patchy alopecia areata, fungal rashes, and stubborn acne by tackling underlying blood toxicity.
+          </p>
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Psoriasis • Vitiligo • Hair Fall</span>
+            <button onclick="openBookingModal('Skin & Hair Disorders')" class="text-brand-700 hover:text-brand-900 font-bold text-xs flex items-center gap-1">
+              Consult <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="treatment-card group glass-card rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-group="lifestyle">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-full">Women's Wellness</span>
+          <h3 class="font-serif font-bold text-xl text-slate-900 mt-2 mb-2">PCOS, PCOD &amp; Thyroid</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Restoring hormonal rhythm, regulating menstrual irregularities, dissolving ovarian cysts, and supporting balanced thyroid metabolism without artificial hormones.
+          </p>
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Hypothyroid • Infertility • Fibroids</span>
+            <button onclick="openBookingModal('Hormonal & PCOS Care')" class="text-brand-700 hover:text-brand-900 font-bold text-xs flex items-center gap-1">
+              Consult <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="treatment-card group glass-card rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-group="lifestyle">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i data-lucide="apple" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Gastrointestinal</span>
+          <h3 class="font-serif font-bold text-xl text-slate-900 mt-2 mb-2">Digestive, IBS &amp; Acidity</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Permanent healing for Irritable Bowel Syndrome (IBS), chronic GERD, ulcerative colitis, constipation, fatty liver, and metabolic sluggishness.
+          </p>
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">IBS • Acid Reflux • Piles</span>
+            <button onclick="openBookingModal('Digestive & Lifestyle Disorders')" class="text-brand-700 hover:text-brand-900 font-bold text-xs flex items-center gap-1">
+              Consult <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="treatment-card group glass-card rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-group="pediatric">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i data-lucide="activity-square" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Musculoskeletal</span>
+          <h3 class="font-serif font-bold text-xl text-slate-900 mt-2 mb-2">Arthritis, Sciatica &amp; Joints</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Relieving inflammation, stiffness, and joint degeneration in osteoarthritis, rheumatoid arthritis, cervical spondylosis, and disc herniations without NSAID side effects.
+          </p>
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Joint Stiffness • Sciatica • Gout</span>
+            <button onclick="openBookingModal('Arthritis & Joint Pain')" class="text-brand-700 hover:text-brand-900 font-bold text-xs flex items-center gap-1">
+              Consult <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="treatment-card group glass-card rounded-3xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300" data-group="pediatric">
+          <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-800 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i data-lucide="smile" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-orange-700 bg-orange-50 px-2.5 py-1 rounded-full">Pediatrics</span>
+          <h3 class="font-serif font-bold text-xl text-slate-900 mt-2 mb-2">Child Health &amp; Immunity</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-4">
+            Sweet, non-intrusive pills that kids love. Effective for recurrent colds, enlarged adenoids/tonsils, bedwetting, behavioral ADHD, and sluggish physical growth.
+          </p>
+          <div class="border-t border-slate-100 pt-3 flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Tonsillitis • Immunity • Dentition</span>
+            <button onclick="openBookingModal('Pediatric Holistic Care')" class="text-brand-700 hover:text-brand-900 font-bold text-xs flex items-center gap-1">
+              Consult <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-12 bg-gradient-to-r from-brand-900 to-brand-800 text-white rounded-3xl p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-1 text-center md:text-left">
+          <h4 class="font-serif text-2xl font-bold">Unsure if your condition is treatable with Homoeopathy?</h4>
+          <p class="text-brand-200 text-sm">Send your lab reports or health summary for a complimentary pre-evaluation by our team.</p>
+        </div>
+        <button onclick="openBookingModal('Case Pre-Evaluation')" class="px-7 py-3.5 rounded-full bg-gold-400 hover:bg-gold-500 text-slate-950 font-bold text-sm transition-all shadow-md shrink-0">
+          Request Free Case Review
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PHILOSOPHY & COMPARISON ==================== -->
+  <section id="philosophy" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -right-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold tracking-widest text-brand-700 uppercase bg-brand-100/80 px-3.5 py-1.5 rounded-full border border-brand-200">
+          The Classical Healing Paradigm
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-4">
+          Why Classical Homoeopathy Works When Others Fail
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Conventional treatments often aim to suppress visible symptoms with chemically heavy blockers. Classical Homoeopathy stimulates your biological self-healing mechanism.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center font-bold">
+              <i data-lucide="pill" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-800 text-lg">Symptomatic Suppression</h4>
+              <p class="text-xs text-slate-500">Quick masking with lifelong reliance</p>
+            </div>
+          </div>
+
+          <ul class="space-y-4 text-sm text-slate-600">
+            <li class="flex items-start gap-3">
+              <i data-lucide="x" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
+              <span>Treats isolated organs rather than the individual as a connected whole.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="x" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
+              <span>Side-effects like gastritis, liver strain, drowsiness, or immune suppression.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="x" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
+              <span>High relapse rate once the prescription pills or steroids are halted.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-brand-50/70 border-2 border-brand-500 shadow-lg relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-brand-700 text-white text-[10px] font-bold px-4 py-1 rounded-bl-xl tracking-wider uppercase">
+            Root Cause Focus
+          </div>
+
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold">
+              <i data-lucide="sprout" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-serif font-bold text-brand-950 text-lg">Classical Constitutional Homoeopathy</h4>
+              <p class="text-xs text-brand-700 font-medium">Harsha Clinic Standard of Care</p>
+            </div>
+          </div>
+
+          <ul class="space-y-4 text-sm text-slate-700">
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+              <span><strong>Constitutional Match:</strong> Pinpoints the emotional, mental, and physical triggers of illness.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+              <span><strong>Pure &amp; Non-Habit Forming:</strong> Nano-potentized mineral &amp; plant extracts safe for all age groups.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-600 shrink-0 mt-0.5"></i>
+              <span><strong>Lasting Immunity:</strong> Reduces susceptibility to chronic reoccurrence over time.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-20">
+        <h3 class="font-serif text-2xl font-bold text-center text-slate-900 mb-10">
+          Our 3-Step Journey Towards Vibrant Vitality
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center p-6 bg-cream-50 rounded-3xl border border-brand-100 relative">
+            <span class="w-10 h-10 rounded-full bg-brand-800 text-white font-bold flex items-center justify-center mx-auto mb-4 text-sm">1</span>
+            <h4 class="font-bold text-slate-900 text-base mb-2">Deep Case Exploration</h4>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              A comprehensive 45-minute discussion assessing your pathology, emotional constitution, cravings, sleep cycles, and medical pedigree.
+            </p>
+          </div>
+
+          <div class="text-center p-6 bg-cream-50 rounded-3xl border border-brand-100 relative">
+            <span class="w-10 h-10 rounded-full bg-brand-800 text-white font-bold flex items-center justify-center mx-auto mb-4 text-sm">2</span>
+            <h4 class="font-bold text-slate-900 text-base mb-2">Similimum Remedy Prescribing</h4>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              Selecting the single most fitting classical constitutional remedy manufactured from verified German pharmacopoeia standards.
+            </p>
+          </div>
+
+          <div class="text-center p-6 bg-cream-50 rounded-3xl border border-brand-100 relative">
+            <span class="w-10 h-10 rounded-full bg-brand-800 text-white font-bold flex items-center justify-center mx-auto mb-4 text-sm">3</span>
+            <h4 class="font-bold text-slate-900 text-base mb-2">Systemic Regeneration</h4>
+            <p class="text-slate-600 text-xs leading-relaxed">
+              Monitored follow-ups tracking the gentle regression of symptoms, enhanced energy levels, and sustained disease resilience.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PATIENT TESTIMONIALS (GOOGLE REVIEWS INTEGRATED) ==================== -->
+  <section id="testimonials" class="py-20 bg-cream-100/60 relative overflow-hidden">
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -left-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold tracking-widest text-brand-700 uppercase bg-brand-100/80 px-3.5 py-1.5 rounded-full border border-brand-200">
+          Patient Stories
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-3">
+          Real Healing, Verified Words
+        </h2>
+        <p class="text-slate-600 text-sm">
+          Discover how patients overcame years of chronic suffering through dedicated constitutional homeopathic care.
+        </p>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Review 1 -->
+        <div class="bg-white p-7 rounded-3xl shadow-sm border border-brand-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-500 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-slate-700 text-sm italic leading-relaxed mb-6">
+              "Our 6-year-old son had chronic asthma attacks whenever weather changed. Since taking Dr. Harsha’s pediatric sweet remedies, his inhaler usage has dropped to zero and he attended school all winter with no wheeze!👏"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-800 font-bold flex items-center justify-center text-sm">
+              PS
+            </div>
+            <div>
+              <h5 class="text-sm font-bold text-slate-900">Suha Farik</h5>
+              <span class="text-xs text-slate-500">Parent of pediatric asthma patient</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-white p-7 rounded-3xl shadow-sm border border-brand-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-500 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-slate-700 text-sm italic leading-relaxed mb-6">
+              "We would like to express our heartfelt gratitude to Dr. Ma'am for the incredible care and treatment given to our daughter.
+Our daughter was only 6 years old when she was diagnosed with a blockage in her kidney tube. We visited Meenakshi Mission Hospital, where doctors advised us to come for weekly visits, continuous monitoring, and eventually undergo an operation. As parents, hearing that our little child might need surgery completely broke our hearts. We were worried, stressed, and emotionally exhausted.
+At that difficult time, we consulted Dr. Ma’am. From the very first visit, she gave us confidence and hope. She calmly assured us that our daughter could recover without surgery if we followed the treatment properly. Her words gave us strength when we needed it the most.
+Today, after 8 months of treatment, our daughter has recovered completely without any operation. She is now healthy, active, and happy. Today she’s became part of our Family."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-800 font-bold flex items-center justify-center text-sm">
+              RM
+            </div>
+            <div>
+              <h5 class="text-sm font-bold text-slate-900">Thara C</h5>
+              <span class="text-xs text-slate-500">Healing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white p-7 rounded-3xl shadow-sm border border-brand-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-500 mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-slate-700 text-sm italic leading-relaxed mb-6">
+              "Very good doctor, she cured my wife disease which allopathy doctors can't do. Very polite and friendly doctor."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-800 font-bold flex items-center justify-center text-sm">
+              AK
+            </div>
+            <div>
+              <h5 class="text-sm font-bold text-slate-900">Subbu Raj</h5>
+              <span class="text-xs text-slate-500">Prevent From Leg Amputation</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-14 bg-white rounded-3xl shadow-sm border border-brand-100 p-8 text-center max-w-2xl mx-auto">
+        <div class="flex items-center justify-center gap-1 text-gold-500 mb-3">
+          <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+          <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">See What Patients Say on Google</h3>
+        <p class="text-slate-600 text-sm mb-6">Read genuine reviews from our patients, or share your own experience with Harsha Homoeo Clinic.</p>
+        <a href="https://www.google.com/maps/place/HARSHA+HOMOEO+CLINIC/@9.3639283,78.8492101,21z/data=!4m8!3m7!1s0x3b0197984076bb93:0x4cd8922437bc023b!8m2!3d9.3639903!4d78.8492501!9m1!1b1!16s%2Fg%2F11mxdzbsxq?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm px-6 py-3 rounded-full shadow-sm transition-colors">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          Read &amp; Write Reviews on Google
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== CLINIC GALLERY ==================== -->
+  <section id="gallery" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -right-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-widest text-brand-700 uppercase bg-brand-100/80 px-3.5 py-1.5 rounded-full border border-brand-200">
+          Clinic Gallery
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-3 mb-3">
+          A Look Inside Harsha Homoeo Clinic
+        </h2>
+        <p class="text-slate-600 text-sm">
+          Our clinic, our care and our community &mdash; moments from Harsha Homoeo Clinic.
+        </p>
+      </div>
+
+      <div id="clinicGallery" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" aria-live="polite">
+        <div class="col-span-full text-center bg-brand-50/60 border border-brand-100 rounded-3xl py-14 px-6">
+          <i data-lucide="image" class="w-10 h-10 text-brand-600 mx-auto mb-3"></i>
+          <p class="text-slate-700 text-sm font-medium">Gallery photos will appear here soon.</p>
+          <p class="text-slate-500 text-xs mt-2">Add your Cloudinary image and video URLs in js/gallery.js.</p>
+        </div>
+      </div>
+        </button>
+        
+      </div>
+      
+      <div class="text-center bg-brand-50/60 border border-brand-100 rounded-3xl py-14 px-6 max-w-xl mx-auto">
+        <i data-lucide="image" class="w-10 h-10 text-brand-600 mx-auto mb-3"></i>
+        <p class="text-slate-700 text-sm font-medium">Clinic photos will appear here soon.</p>
+      </div>
+      
+
+    </div>
+  </section>
+
+  <!-- Gallery lightbox -->
+  <div id="galleryLightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 p-4" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button type="button" id="galleryClose" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center cursor-pointer" aria-label="Close photo">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <figure class="max-w-5xl max-h-full flex flex-col items-center">
+      <img id="galleryLightboxImg" src="" alt="" class="max-h-[80vh] max-w-full rounded-xl object-contain">
+      <figcaption id="galleryLightboxCap" class="text-white/90 text-sm mt-3 text-center"></figcaption>
+    </figure>
+  </div>
+
+  <!-- ==================== BOOK APPOINTMENT INLINE SECTION ==================== -->
+  <section id="book" class="py-20 bg-gradient-to-b from-white to-brand-50/50 relative overflow-hidden">
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -left-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="bg-white rounded-3xl shadow-2xl border border-brand-200/80 p-8 sm:p-12 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-48 h-48 bg-brand-100 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-3 py-1 rounded-full border border-brand-200">
+            Schedule Your Visit
+          </span>
+          <h2 class="font-serif text-3xl font-bold text-slate-900 mt-2 mb-2">
+            Book In-Clinic or Video Consultation
+          </h2>
+          <p class="text-slate-600 text-xs sm:text-sm">
+            Receive individualized time and thorough constitutional evaluation with Dr. Harsha.
+          </p>
+        </div>
+
+        <!-- Real Django Form Action -->
+        <form method="POST" data-whatsapp-form class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="fullName">Patient Full Name *</label>
+              <input type="text" name="full_name" id="fullName" required placeholder="e.g. Meera Raman" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="phone">Phone / WhatsApp Number *</label>
+              <input type="tel" name="phone" id="phone" required placeholder="+91 98765 00000" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="email">Email Address</label>
+              <input type="email" name="email" id="email" placeholder="patient@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="healthConcern">Primary Health Concern *</label>
+              <select name="health_concern" id="healthConcern" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all bg-white">
+                <option value="">Select Primary Condition</option>
+                <option value="Skin & Hair (Eczema, Psoriasis, Alopecia)">Skin & Hair (Eczema, Psoriasis, Alopecia)</option>
+                <option value="Allergies, Asthma & Sinusitis">Allergies, Asthma & Sinusitis</option>
+                <option value="Digestive & IBS Disorders">Digestive & IBS Disorders</option>
+                <option value="Hormonal, PCOS & Thyroid">Hormonal, PCOS & Thyroid</option>
+                <option value="Joint Pain, Arthritis & Sciatica">Joint Pain, Arthritis & Sciatica</option>
+                <option value="Pediatric Health & Recurrent Infections">Pediatric Health & Recurrent Infections</option>
+                <option value="Anxiety, Sleep & General Vitality">Anxiety, Sleep & General Vitality</option>
+                <option value="Other Chronic Condition">Other Chronic Condition</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="consultMode">Mode of Consultation</label>
+              <select name="consult_mode" id="consultMode" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all bg-white">
+                <option value="In-Clinic">In-Clinic Consultation</option>
+                <option value="Online Video">Online Video Consultation</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="preferredDate">Preferred Date *</label>
+              <input type="date" name="preferred_date" id="preferredDate" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all bg-white">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5" for="preferredSlot">Preferred Time Slot</label>
+              <select name="preferred_slot" id="preferredSlot" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all bg-white">
+                <option value="Morning (10:00 AM - 01:00 PM)">Morning (10:00 AM - 01:00 PM)</option>
+                <option value="Afternoon (02:00 PM - 05:00 PM)">Afternoon (02:00 PM - 05:00 PM)</option>
+                <option value="Evening (05:30 PM - 08:30 PM)">Evening (05:30 PM - 08:30 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5" for="notes">Brief Notes or Previous Treatments (Optional)</label>
+            <textarea name="notes" id="notes" rows="2" placeholder="Mention any past medical history, current allopathic medications, or duration of illness..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-transparent transition-all"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full py-4 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-base shadow-lg shadow-brand-900/20 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <i data-lucide="check-circle" class="w-5 h-5 text-brand-300"></i>
+              <span>Send Request on WhatsApp</span>
+            </button>
+            <p class="text-center text-[11px] text-slate-500 mt-3">
+              WhatsApp will open with your details pre-filled &mdash; just press Send. Our care coordinator will reply to confirm the exact time slot.
+            </p>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION SECTION ==================== -->
+  <section class="py-16 bg-cream-50 border-t border-brand-100 relative overflow-hidden">
+    <div class="absolute -top-12 -left-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -right-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h3 class="font-serif text-2xl font-bold text-slate-900">Frequently Asked Questions</h3>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1">Clarifying common myths about Classical Homoeopathy.</p>
+      </div>
+
+      <div class="space-y-4" id="faqAccordion">
+        <div class="bg-white rounded-2xl border border-brand-100 overflow-hidden shadow-xs">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+            <span>Does homeopathy take a very long time to work?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-700 transition-transform duration-300 faq-icon"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-50 pt-2">
+            No. In acute conditions (fever, sore throat, allergies, colic), homeopathy acts swiftly, often within hours. For chronic diseases existing for 10–15 years, sustained healing takes some months because we repair deep immune pathways rather than quick suppression.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-brand-100 overflow-hidden shadow-xs">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+            <span>Can I take homeopathic medicines alongside my existing thyroid or BP tablets?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-700 transition-transform duration-300 faq-icon"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-50 pt-2">
+            Yes, absolutely. We do not abruptly stop your ongoing medications. Homoeopathy integrates seamlessly without pharmacological clashes. As your body heals and blood markers normalize, your prescribing physician can safely taper down allopathic dosages.
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-brand-100 overflow-hidden shadow-xs">
+          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center justify-between">
+            <span>Are there dietary restrictions like no onions or coffee?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-700 transition-transform duration-300 faq-icon"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-50 pt-2">
+            With modern potentized remedies, extreme dietary restrictions are rarely necessary. We simply advise keeping a 15–20 minute gap before and after taking the medicine, and rinsing your mouth so remedies can be absorbed cleanly via sublingual receptors.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CLINIC CONTACT & LOCATION ==================== -->
+  <section id="contact" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-brand-200/40 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+    <div class="absolute top-1/2 -left-16 w-80 h-80 bg-gold-400/20 rounded-full blur-3xl pointer-events-none animate-pulse-subtle"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold tracking-widest text-brand-700 uppercase bg-brand-100/80 px-3.5 py-1.5 rounded-full border border-brand-200">
+            Visit Harsha Clinic
+          </span>
+          <h2 class="font-serif text-3xl font-bold text-slate-900">
+            Conveniently Located, Easily Accessible
+          </h2>
+          <p class="text-slate-600 text-sm">
+            Step into our serene, sterile, and patient-first clinic designed to provide peaceful healing away from clinical stress.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900">Clinic Address</h5>
+                <p class="text-xs text-slate-600 leading-relaxed mt-0.5">
+                  7th street, Opposite Lane to HDFC Bank,              
+                  Bharathi Nagar, Ramanathapuram, Tamil Nadu 623504
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900">Working Hours</h5>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Monday – Saturday: <strong>09:30 AM – 01:30 PM &amp; 04:00 PM – 07:30 PM</strong><br>
+                  Sunday: <strong>Prior Appointment Only</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h5 class="text-sm font-bold text-slate-900">Direct Contact</h5>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Reception: <a href="tel:+917598201874" class="text-brand-800 font-semibold hover:underline">+91 7598201874</a><br>
+                  Emergency WhatsApp: <a href="https://wa.me/917598201874" class="text-brand-800 font-semibold hover:underline">+91 7598201874</a><br>
+                  Email: <a href="mailto:harshahomoeoclinic@gmail.com" class="text-brand-800 font-semibold hover:underline">harshahomoeoclinic@gmail.com</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-brand-100 bg-brand-50/70 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Connect With Us</h3>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold">
+              <a href="https://www.instagram.com/harshahomoeoclinic/" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-200 px-4 py-2.5 text-brand-800 hover:bg-brand-100 transition-colors">
+                Instagram
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=100068137444391" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-200 px-4 py-2.5 text-brand-800 hover:bg-brand-100 transition-colors">
+                Facebook
+              </a>
+              <a href="https://www.youtube.com/channel/UCTRn-HWlE1hwnD06dY41ftw" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 rounded-full bg-white border border-brand-200 px-4 py-2.5 text-brand-800 hover:bg-brand-100 transition-colors">
+                YouTube
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="w-full h-full min-h-[340px] rounded-3xl bg-slate-100 border border-brand-100 p-6 flex flex-col justify-between relative overflow-hidden shadow-inner">
+            <div class="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#15803d_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-brand-900 text-xs font-bold shadow-xs">
+                <i data-lucide="navigation" class="w-3.5 h-3.5 text-brand-700"></i> Ample Car &amp; Two-Wheeler Parking
+              </span>
+
+            </div>
+
+            <div class="relative z-10 text-center my-8 bg-white/95 backdrop-blur-sm p-6 rounded-2xl max-w-md mx-auto shadow-sm border border-slate-200">
+              <div class="w-12 h-12 rounded-full bg-brand-100 text-brand-800 mx-auto flex items-center justify-center mb-3">
+                <i data-lucide="map-pin" class="w-6 h-6 animate-bounce"></i>
+              </div>
+              <h4 class="font-serif font-bold text-lg text-slate-900">Harsha Homoeo Clinic</h4>
+              <p class="text-xs text-slate-600 mt-1">Opposite Lane to HDFC Bank</p>
+              <p class="text-xs text-slate-600 mt-1">7th Street, Bharathinagar, Ramnad - 623504</p>
+              <div class="mt-4 flex items-center justify-center gap-3">
+                <a href="https://www.google.com/maps/place/HARSHA+HOMOEO+CLINIC/@9.3639903,78.8486064,19z/data=!4m18!1m9!3m8!1s0x3b0197984076bb93:0x4cd8922437bc023b!2sHARSHA+HOMOEO+CLINIC!8m2!3d9.3639903!4d78.8492501!9m1!1b1!16s%2Fg%2F11mxdzbsxq!3m7!1s0x3b0197984076bb93:0x4cd8922437bc023b!8m2!3d9.3639903!4d78.8492501!9m1!1b1!16s%2Fg%2F11mxdzbsxq?entry=ttu&g_ep=EgoyMDI2MTAxMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-brand-800 text-white text-xs font-bold hover:bg-brand-900 transition-colors flex items-center gap-1.5">
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Get Google Directions
+                </a>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-3 border-t border-slate-200">
+              <span>Pharmacies &amp; Diagnostic labs are nearer to Clinic.</span>
+              <span class="font-semibold text-brand-800">Direct courier shipping available for remedies</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800">
+        
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="images/clinic_logo.png" alt="Harsha Homoeo Clinic logo" class="w-12 h-12 rounded-full bg-white object-contain">
+            <span class="font-serif font-bold text-2xl text-white tracking-tight">
+              Harsha <span class="text-brand-400">Homoeo</span>
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+            Dedicated to non-toxic, safe, and constitutional healing for 10 years. Experienced practitioners adhering to international clinical excellence.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold text-sm mb-3">Quick Links</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#home" class="hover:text-brand-400 transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-brand-400 transition-colors">About Dr. Harsha</a></li>
+            <li><a href="#treatments" class="hover:text-brand-400 transition-colors">Specialities</a></li>
+            <li><a href="#philosophy" class="hover:text-brand-400 transition-colors">Why Homoeopathy</a></li>
+            <li><a href="#testimonials" class="hover:text-brand-400 transition-colors">Success Stories</a></li>
+            <li><a href="#gallery" class="hover:text-brand-400 transition-colors">Clinic Gallery</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold text-sm mb-3">Specialities</h5>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#treatments" class="hover:text-brand-400 transition-colors">Allergies &amp; Asthma</a></li>
+            <li><a href="#treatments" class="hover:text-brand-400 transition-colors">Eczema &amp; Psoriasis</a></li>
+            <li><a href="#treatments" class="hover:text-brand-400 transition-colors">PCOS &amp; Hormonal Care</a></li>
+            <li><a href="#treatments" class="hover:text-brand-400 transition-colors">Arthritis &amp; Joints</a></li>
+            <li><a href="#treatments" class="hover:text-brand-400 transition-colors">Child Immunity</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold text-sm mb-3">Clinic Timings</h5>
+          <p class="text-xs text-slate-400 leading-relaxed mb-3">
+            Mon - Sat: 9:30 AM - 8:30 PM<br>
+            Sun: Prior Appointment Only
+          </p>
+          <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700/60">
+            <span class="text-[11px] text-slate-400 block font-medium">Helpline</span>
+            <span class="text-sm font-bold text-brand-400">+91 7598201874</span>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold text-sm mb-3">Follow Us</h5>
+          <ul class="space-y-3 text-xs">
+            <li><a href="https://www.instagram.com/harshahomoeoclinic/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition-colors">Instagram</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=100068137444391" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition-colors">Facebook</a></li>
+            <li><a href="https://www.youtube.com/channel/UCTRn-HWlE1hwnD06dY41ftw" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition-colors">YouTube</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; <span id="currentYear"></span> Harsha Homoeo Clinic. All Rights Reserved.</p>
+        <p>Medical Disclaimer: Classical Homoeopathy treatments are tailored individually based on constitutional diagnosis.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== POPUP BOOKING MODAL ==================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-brand-200 transform scale-95 transition-transform duration-300 relative overflow-hidden" id="modalCard">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-800 flex items-center justify-center font-bold">
+          <i data-lucide="calendar" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif font-bold text-xl text-slate-900">Book Appointment</h3>
+          <p class="text-xs text-slate-500">Consult with Dr. Harshavarthini</p>
+        </div>
+      </div>
+
+      <form method="POST" data-whatsapp-form class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name *</label>
+          <input type="text" name="full_name" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contact Number *</label>
+            <input type="tel" name="phone" required placeholder="+91..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Mode</label>
+            <select name="consult_mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 bg-white">
+              <option value="In-Clinic">In-Clinic Visit</option>
+              <option value="Online Video">Online Video Consultation</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Health Concern / Specialty</label>
+          <input type="text" name="health_concern" id="modalConcern" placeholder="e.g. Chronic Asthma, Eczema, PCOD" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Date *</label>
+            <input type="date" name="preferred_date" id="modalDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 bg-white">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Slot</label>
+            <select name="preferred_slot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 bg-white">
+              <option value="Morning">Morning (10am - 1pm)</option>
+              <option value="Afternoon">Afternoon (2pm - 5pm)</option>
+              <option value="Evening">Evening (5:30pm - 8:30pm)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 mt-2 cursor-pointer">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>Send Request on WhatsApp</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const dateStr = tomorrow.toISOString().split('T')[0];
+    const dateInput1 = document.getElementById('preferredDate');
+    const dateInput2 = document.getElementById('modalDate');
+    if (dateInput1) dateInput1.value = dateStr;
+    if (dateInput2) dateInput2.value = dateStr;
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function toggleMobileMenu() { mobileMenu.classList.toggle('hidden'); }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
+    });
+
+    function filterTreatments(category) {
+      document.querySelectorAll('#treatmentFilters .filter-btn').forEach(btn => {
+        if (btn.getAttribute('data-category') === category) {
+          btn.classList.add('bg-brand-800', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-700');
+        } else {
+          btn.classList.remove('bg-brand-800', 'text-white');
+          btn.classList.add('bg-white', 'text-slate-700');
+        }
+      });
+
+      document.querySelectorAll('#treatmentsGrid .treatment-card').forEach(card => {
+        const group = card.getAttribute('data-group');
+        if (category === 'all' || group === category) {
+          card.classList.remove('hidden');
+          card.style.opacity = '0';
+          setTimeout(() => { card.style.opacity = '1'; }, 50);
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isHidden = content.classList.contains('hidden');
+      document.querySelectorAll('#faqAccordion .faq-content').forEach(c => c.classList.add('hidden'));
+      document.querySelectorAll('#faqAccordion .faq-icon').forEach(i => i.classList.remove('rotate-180'));
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    const bookingModal = document.getElementById('bookingModal');
+    const modalCard = document.getElementById('modalCard');
+
+    function openBookingModal(concern = '') {
+      bookingModal.classList.remove('hidden');
+      setTimeout(() => {
+        bookingModal.classList.remove('opacity-0');
+        modalCard.classList.remove('scale-95');
+        modalCard.classList.add('scale-100');
+      }, 10);
+      if (concern) {
+        const inputConcern = document.getElementById('modalConcern');
+        if (inputConcern) inputConcern.value = concern;
+      }
+    }
+
+    function closeBookingModal() {
+      bookingModal.classList.add('opacity-0');
+      modalCard.classList.remove('scale-100');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => { bookingModal.classList.add('hidden'); }, 300);
+    }
+
+    (function initVitalityCanvas() {
+      const canvas = document.getElementById('healingParticles');
+      if (!canvas) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { canvas.style.display = 'none'; return; }
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      class Particle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.size = Math.random() * 3 + 1.2;
+          this.speedY = -(Math.random() * 0.4 + 0.15);
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.opacity = Math.random() * 0.5 + 0.2;
+          this.color = Math.random() > 0.4 ? 'rgba(34, 197, 94, ' : 'rgba(217, 119, 6, ';
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX;
+          if (this.y < 0) this.y = height;
+          if (this.x < 0) this.x = width;
+          if (this.x > width) this.x = 0;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = this.color + this.opacity + ')';
+          ctx.fill();
+        }
+      }
+
+      const particleCount = Math.min(Math.floor(width / 22), 55);
+      for (let i = 0; i < particleCount; i++) { particles.push(new Particle()); }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let p of particles) {
+          p.update();
+          p.draw();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+  </script>
+  <script>
+    // ===== Booking forms -> WhatsApp =====
+    // Clinic WhatsApp number: country code + number, digits only
+    const CLINIC_WHATSAPP = "917598201874";
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return d + "-" + m + "-" + y;
+    }
+
+    document.querySelectorAll("form[data-whatsapp-form]").forEach(function (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const f = form.elements;
+        const val = function (n) { return f[n] && f[n].value ? f[n].value.trim() : ""; };
+
+        const lines = [
+          "Hello Harsha Homoeo Clinic, I would like to Book an appointment.",
+          "",
+          "Name: " + val("full_name"),
+          "Phone Number: " + val("phone"),
+          "Health Concern / Specialty: " + val("health_concern"),
+          "Preferred Date: " + formatDate(val("preferred_date")),
+          "Slot: " + val("preferred_slot")
+        ];
+        if (val("consult_mode")) lines.push("Mode: " + val("consult_mode"));
+        if (val("notes")) lines.push("Notes: " + val("notes"));
+
+        const url = "https://wa.me/" + CLINIC_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+        const w = window.open(url, "_blank", "noopener");
+        if (!w) window.location.href = url;
+      });
+    });
+  </script>
+  <script>
+    // ===== Gallery lightbox =====
+    (function () {
+      const box = document.getElementById("galleryLightbox");
+      if (!box) return;
+      const img = document.getElementById("galleryLightboxImg");
+      const cap = document.getElementById("galleryLightboxCap");
+      function open(src, caption) {
+        img.src = src; img.alt = caption || "Clinic photo";
+        cap.textContent = caption || "";
+        box.classList.remove("hidden"); box.classList.add("flex");
+        document.body.style.overflow = "hidden";
+      }
+      function close() {
+        box.classList.add("hidden"); box.classList.remove("flex");
+        img.src = ""; document.body.style.overflow = "";
+      }
+      document.querySelectorAll(".gallery-item").forEach(function (b) {
+        b.addEventListener("click", function () { open(b.dataset.full, b.dataset.caption); });
+      });
+      document.getElementById("galleryClose").addEventListener("click", close);
+      box.addEventListener("click", function (e) { if (e.target === box) close(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    })();
+  </script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/chatbot.js" defer></script>
+</body>
+</html>
