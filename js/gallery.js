@@ -1,6 +1,10 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const gallery = document.getElementById("clinicGallery");
-    if (!gallery) return;
+
+    if (!gallery) {
+        console.error("Gallery container #clinicGallery not found.");
+        return;
+    }
 
     gallery.innerHTML = `
         <div class="col-span-full text-center py-10">
@@ -9,7 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     `;
 
     try {
-        const response = await fetch("api/gallery.php", {
+        const response = await fetch("/api/gallery.php", {
             method: "GET",
             headers: {
                 "Accept": "application/json"
@@ -18,7 +22,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
         if (!response.ok) {
-            throw new Error("Unable to load gallery.");
+            throw new Error(`Gallery API error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -27,9 +31,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             throw new Error("Invalid gallery response.");
         }
 
-        const items = data.images;
+        gallery.innerHTML = "";
 
-        if (!items.length) {
+        if (data.images.length === 0) {
             gallery.innerHTML = `
                 <div class="col-span-full text-center py-10">
                     <p class="text-brand-700">
@@ -40,15 +44,15 @@ document.addEventListener("DOMContentLoaded", async () => {
             return;
         }
 
-        gallery.innerHTML = "";
-
-        items.forEach((item) => {
+        data.images.forEach((item) => {
             if (!item.image_path) return;
 
-            const imageUrl = item.image_path;
+            const imageUrl = "/" + item.image_path.replace(/^\/+/, "");
+
             const button = document.createElement("button");
 
             button.type = "button";
+
             button.className =
                 "gallery-item group relative aspect-square overflow-hidden rounded-2xl bg-brand-50 border border-brand-100 shadow-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-brand-600";
 
@@ -62,8 +66,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             img.src = imageUrl;
             img.alt = item.title || "Harsha Homoeo Clinic";
             img.loading = "lazy";
+
             img.className =
                 "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500";
+
+            img.onerror = () => {
+                console.error("Image failed to load:", imageUrl);
+                button.remove();
+            };
 
             button.appendChild(img);
 

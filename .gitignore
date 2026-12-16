@@ -9,3 +9,4 @@ config/database.php
 # Temporary files
 *.log
 .DS_Store
+admin/setup.php
