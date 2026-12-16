@@ -1,1 +1,11 @@
-.venv/
+# Database credentials
+config/database.php
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+.DS_Store
